@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-auth:5432/auth-db
+    driver-class-name: org.postgresql.Driver
+    username: rapidocourier
+    password: rapidocourier
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: rapidocourier-local-jwt-secret-7f4a6c9d2e8b1a0c5f3e9d6b
+  expiration: 7200000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh

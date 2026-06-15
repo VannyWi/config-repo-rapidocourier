@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-paquete:5432/paquetes-db
+    driver-class-name: org.postgresql.Driver
+    username: rapidocourier
+    password: rapidocourier
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  cloud:
+    openfeign:
+      client:
+        config:
+          cliente-service:
+            connectTimeout: 2000
+            readTimeout: 3000
+            loggerLevel: basic
+
+courier:
+  tarifa:
+    base: 10
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      cliente-service:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        slowCallDurationThreshold: 2s
+        slowCallRateThreshold: 50
+        recordExceptions:
+          - feign.FeignException
+          - com.rapidocourier.paquete.exception.ExternalServiceException
+  retry:
+    instances:
+      cliente-service:
+        maxAttempts: 2
+        waitDuration: 300ms
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,circuitbreakers,retries

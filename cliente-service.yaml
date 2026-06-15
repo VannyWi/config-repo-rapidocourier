@@ -1,0 +1,58 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-cliente:5432/clientes-db
+    driver-class-name: org.postgresql.Driver
+    username: rapidocourier
+    password: rapidocourier
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          reniec-client:
+            connectTimeout: 2000
+            readTimeout: 3000
+            loggerLevel: basic
+
+reniec:
+  url: https://api.decolecta.com/v1/reniec/dni
+  token: sk_1202.AjGtnsBcV7CfIewcFP1ZUP0nlU4vE6H7
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      reniec:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        slowCallDurationThreshold: 2s
+        slowCallRateThreshold: 50
+        recordExceptions:
+          - feign.FeignException
+          - com.rapidocourier.cliente.exception.ExternalServiceException
+  retry:
+    instances:
+      reniec:
+        maxAttempts: 2
+        waitDuration: 300ms
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,circuitbreakers,retries
