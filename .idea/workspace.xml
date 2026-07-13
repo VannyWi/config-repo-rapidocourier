@@ -8,7 +8,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
@@ -31,7 +31,7 @@
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/lokit/Desktop/examen/WilsonGiovanniTorresHuaman/config-repo-rapidocourier",
+    "last_opened_file_path": "C:/Users/lokit/Desktop/examen/config-repo-rapidocourier",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
@@ -45,6 +45,7 @@
       <updated>1781495513994</updated>
       <workItem from="1781495515373" duration="54000" />
       <workItem from="1781495685492" duration="253000" />
+      <workItem from="1783906026720" duration="26000" />
     </task>
     <servers />
   </component>

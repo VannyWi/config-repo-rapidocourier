@@ -23,7 +23,7 @@ spring:
 
 reniec:
   url: https://api.decolecta.com/v1/reniec/dni
-  token: sk_1202.AjGtnsBcV7CfIewcFP1ZUP0nlU4vE6H7
+  token: sk_17288.k26U1fE6YwrYMz6owzE0AYFLQRMO5xYh
 
 resilience4j:
   circuitbreaker:
